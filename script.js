@@ -88,4 +88,33 @@ function draw() {
   text("Score", 525, 85);
   text("Level", 525, 238);
   text("Lines", 525, 308);
+
+  textSize(24);
+  textAlign(RIGHT);
+  text(currentScore, 560, 135);
+  text(currentLevel, 560, 260);
+  text(currentCleared, 560, 330);
+
+  stroke(colorDark);
+  line(gameEdgeRight, 0, gameEdgeRight, height);
+
+  fallingPiece.show();
+
+  if (keyIsDown(DOWN_ARROW)) {
+    updateEvery = 2;
+  } else {
+    updateEvery = updateEveryCurrent;
+  }
+  if (!pauseGame) {
+    ticks++;
+    if (ticks >= updateEvery) {
+      ticks = 0;
+      fallingPiece.fall(fallSpeed);
+    }
+  }
+  for (let i = 0; i < gridPieces.length; i++) {
+    gridPieces[i].show();
+  }
+
+  for (let i = 0; i < lineFades.length; i++) {}
 }
