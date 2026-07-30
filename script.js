@@ -116,5 +116,69 @@ function draw() {
     gridPieces[i].show();
   }
 
-  for (let i = 0; i < lineFades.length; i++) {}
+  for (let i = 0; i < lineFades.length; i++) {
+    lineFades[i].show();
+  }
+
+  if (gridWorkers.length > 0) {
+    gridWorkers[0].work();
+  }
+  textAlign(CENTER);
+  fill(255);
+  noStroke();
+  textSize(14);
+  text("Controls:\n↑\n← ↓ →\n", 75, 155);
+  text("Left and Right:\nmove side to side", 75, 230);
+  text("Up:\nrotate", 75, 280);
+  text("Down:\nfall faster", 75, 330);
+  text("R:\nreset game", 75, 380);
+
+  if (gameOver) {
+    fill(colorDark);
+    textSize(54);
+    textAlign(CENTER);
+    text("Game Over!", 300, 270);
+  }
+
+  strokeWeight(3);
+  stroke("#304550");
+  noFill();
+  rect(0, 0, width, height);
+}
+function keyPress() {
+  if (keyCode === 82) {
+    resetGame();
+  }
+  if (!pauseGame) {
+    if (keyCode === LEFT_ARROW) {
+      fallingPiece.input(LEFT_ARROW);
+    } else if (keyCode === RIGHT_ARROW) {
+      fallingPiece.input(RIGHT_ARROW);
+    }
+    if (keyCode === UP_ARROW) {
+      fallingPiece.input(UP_ARROW);
+    }
+  }
+}
+
+class PlayPiece {
+  constructor() {
+    this.pos = createVector(0, 0);
+    this.rotation = 0;
+    this.nextPieceType = Math.floor(Math.random() * 7);
+    this.nextPieces = [];
+    this.pieceType = 0;
+    this.pieces = [];
+    this.orientation = [];
+    this.fallen = false;
+  }
+
+  nextPiece() {
+    this.nextPieceType = pseudoRandom(this.pieceType);
+    this.nextPieces = [];
+
+    const points = orientPoints(this.nextPieceType, 0);
+    let xx = 525,
+      yy = 490;
+  }
 }
