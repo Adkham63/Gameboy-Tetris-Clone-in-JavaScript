@@ -180,5 +180,73 @@ class PlayPiece {
     const points = orientPoints(this.nextPieceType, 0);
     let xx = 525,
       yy = 490;
+
+    if (
+      this.nextPieceType !== 0 &&
+      this.nextPieceType !== 3 &&
+      this.nextPieceType !== 5
+    ) {
+      xx += gridSpace * 0.5;
+    }
+    if (this.nextPieceType == 5) {
+      xx -= gridSpace * 0.5;
+    }
+    for (let i = 0; i < 4; i++) {
+      this.nextPieces.push(
+        new Square(
+          xx + points[i][0] * gridSpace,
+          yy + points[i][1] * gridSpace,
+          this.nextPieceType,
+        ),
+      );
+    }
+  }
+  fall(amount) {
+    if (!this.futureCollision(0, amount, this.rotation)) {
+      this.addPos(0, amount);
+      this.fallen = true;
+    } else {
+      if (!this.fallen) {
+        pauseGame = true;
+        gameOver = true;
+      } else {
+        this.commitShape();
+      }
+    }
+  }
+  resetPiece() {
+    this.rotation = 0;
+    this.fallen = false;
+    this.pos.x = 330;
+    this.pos.y = -60;
+
+    this.pieceType = this.nextPieceType;
+
+    this.nextPiece();
+    this.newPoints();
+  }
+  newPoints() {
+    const points = orientPoints(this.pieceType, this.rotation);
+    this.orientation = points;
+    this.pieces = [];
+
+    for (let i = 0; i < points.length; i++) {
+      this.pieces.push(
+        new Square(
+          this.pos.x + points[i][0] * gridSpace,
+          this.pos.y + points[i][1] * gridSpace,
+        ),
+      );
+    }
+  }
+  updatePoints() {
+    if (this.pieces) {
+      const points = orientation(this.pieceType, this.rotation);
+      this.orientation = points;
+      for (let i = 0; i < 4; i++) {
+        this.pieces[i].pos.x = this.pos.x + point[i][0] + gridSpace;
+        this.pieces[i].pos.y = this.pos.y + point[i][1] + gridSpace;
+      }
+    }
   }
 }
